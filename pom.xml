@@ -22,6 +22,7 @@
     <module>a08-evals-observability</module>
     <module>a09-security</module>
     <module>a10-reliability</module>
+    <module>a11-frameworks</module>
   </modules>
 
   <properties>
