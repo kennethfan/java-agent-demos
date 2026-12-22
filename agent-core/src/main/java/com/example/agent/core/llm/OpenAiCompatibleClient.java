@@ -12,6 +12,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.net.http.HttpTimeoutException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
@@ -26,7 +27,6 @@ public class OpenAiCompatibleClient implements ChatModel {
 
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(10);
     private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(120);
-    private static final int MAX_ERROR_BODY = 500;
 
     private final HttpClient http;
     private final ObjectMapper mapper;
@@ -68,22 +68,27 @@ public class OpenAiCompatibleClient implements ChatModel {
         HttpResponse<String> response;
         try {
             response = http.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+        } catch (HttpTimeoutException e) {
+            throw new ModelCallException(ModelCallException.Kind.TIMEOUT,
+                    "调用模型超时: " + e.getMessage(), e);
         } catch (IOException e) {
-            throw new LlmException("调用模型失败: " + e.getMessage(), e);
+            throw new ModelCallException(ModelCallException.Kind.NETWORK,
+                    "调用模型失败: " + e.getMessage(), e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            throw new LlmException("调用模型被中断", e);
+            throw new ModelCallException(ModelCallException.Kind.TIMEOUT,
+                    "调用模型被中断", e);
         }
 
         if (response.statusCode() < 200 || response.statusCode() >= 300) {
-            throw new LlmException("模型返回 HTTP " + response.statusCode() + ": "
-                    + abbreviate(response.body(), MAX_ERROR_BODY));
+            throw ModelCallException.fromStatus(response.statusCode(), response.body());
         }
 
         try {
             return mapper.readValue(response.body(), ChatResponse.class);
         } catch (JsonProcessingException e) {
-            throw new LlmException("解析模型响应失败: " + e.getOriginalMessage(), e);
+            throw new ModelCallException(ModelCallException.Kind.INVALID_RESPONSE,
+                    "解析模型响应失败: " + e.getOriginalMessage(), e);
         }
     }
 
@@ -101,10 +106,4 @@ public class OpenAiCompatibleClient implements ChatModel {
         }
     }
 
-    private static String abbreviate(String text, int max) {
-        if (text == null) {
-            return "";
-        }
-        return text.length() <= max ? text : text.substring(0, max) + "...";
-    }
 }

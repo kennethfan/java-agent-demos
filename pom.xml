@@ -21,6 +21,7 @@
     <module>a07-multi-agent</module>
     <module>a08-evals-observability</module>
     <module>a09-security</module>
+    <module>a10-reliability</module>
   </modules>
 
   <properties>

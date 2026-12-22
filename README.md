@@ -55,7 +55,7 @@ mvn -q -DskipTests -pl a01-minimal-agent -am package exec:java \
 
 | 模块 | 对应篇目 | 状态 |
 |---|---|---|
-| `agent-core` | 公共核心：消息模型、OpenAI 兼容客户端、工具注册表、Agent 循环、注解工具、并行执行、MCP 适配、上下文与记忆、RAG 检索与引用、规划与反思、工作流与断点、多 Agent 编排、可观测性与评测、安全护栏 | ✅ 已实现（A1–A9 用到的部分） |
+| `agent-core` | 公共核心：消息模型、OpenAI 兼容客户端、工具注册表、Agent 循环、注解工具、并行执行、MCP 适配、上下文与记忆、RAG 检索与引用、规划与反思、工作流与断点、多 Agent 编排、可观测性与评测、安全护栏、流式/重试/熔断/限流/缓存/路由/成本 | ✅ 已实现（A1–A10 用到的部分） |
 | `a01-minimal-agent` | A1 一个 Agent 的本质：模型 + 工具 + 循环 | ✅ |
 | `a02-tool-system` | A2 Function Calling 与工具系统：注解 Schema、校验、副作用分级、并行、MCP 初探 | ✅ |
 | `a03-context-memory` | A3 上下文工程与记忆：token 预算、滚动摘要、长期记忆检索、安全注入 | ✅ |
@@ -65,6 +65,7 @@ mvn -q -DskipTests -pl a01-minimal-agent -am package exec:java \
 | `a07-multi-agent` | A7 多 Agent 系统：Supervisor、角色 Worker、消息协议、交接白名单、轨迹与成本 | ✅ |
 | `a08-evals-observability` | A8 评测与可观测性：规则/裁判评测、JUnit 5 动态用例、Span 指标与成本估算 | ✅ |
 | `a09-security` | A9 安全与护栏：最小权限、人工审批、脱敏、注入内容包装、白名单命令执行 | ✅ |
+| `a10-reliability` | A10 成本性能与稳定性：SSE 流式、超时/重试/熔断/降级、限流并发、缓存、模型路由、token 成本核算 | ✅ |
 
 ## A2 快速开始
 
@@ -128,6 +129,12 @@ mvn -q -DskipTests -pl a08-evals-observability -am package exec:java
 
 ```bash
 mvn -q -DskipTests -pl a09-security -am package exec:java
+```
+
+## A10 快速开始（无需 Key，离线演示）
+
+```bash
+mvn -q -DskipTests -pl a10-reliability -am package exec:java
 ```
 
 ## 约定
