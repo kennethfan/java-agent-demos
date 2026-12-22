@@ -13,6 +13,7 @@
   <modules>
     <module>agent-core</module>
     <module>a01-minimal-agent</module>
+    <module>a02-tool-system</module>
   </modules>
 
   <properties>
