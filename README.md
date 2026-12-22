@@ -55,10 +55,11 @@ mvn -q -DskipTests -pl a01-minimal-agent -am package exec:java \
 
 | 模块 | 对应篇目 | 状态 |
 |---|---|---|
-| `agent-core` | 公共核心：消息模型、OpenAI 兼容客户端、工具注册表、Agent 循环、注解工具、并行执行、MCP 适配、上下文与记忆 | ✅ 已实现（A1–A3 用到的部分） |
+| `agent-core` | 公共核心：消息模型、OpenAI 兼容客户端、工具注册表、Agent 循环、注解工具、并行执行、MCP 适配、上下文与记忆、RAG 检索与引用 | ✅ 已实现（A1–A4 用到的部分） |
 | `a01-minimal-agent` | A1 一个 Agent 的本质：模型 + 工具 + 循环 | ✅ |
 | `a02-tool-system` | A2 Function Calling 与工具系统：注解 Schema、校验、副作用分级、并行、MCP 初探 | ✅ |
 | `a03-context-memory` | A3 上下文工程与记忆：token 预算、滚动摘要、长期记忆检索、安全注入 | ✅ |
+| `a04-rag` | A4 RAG 实战：切分、Embedding、召回、重排、带引用回答 | ✅ |
 
 ## A2 快速开始
 
@@ -72,6 +73,13 @@ mvn -q -DskipTests -pl a02-tool-system -am package exec:java
 ```bash
 export LLM_API_KEY=sk-xxx
 mvn -q -DskipTests -pl a03-context-memory -am package exec:java
+```
+
+## A4 快速开始
+
+```bash
+export LLM_API_KEY=sk-xxx
+mvn -q -DskipTests -pl a04-rag -am package exec:java
 ```
 
 ## 约定

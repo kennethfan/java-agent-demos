@@ -15,6 +15,7 @@
     <module>a01-minimal-agent</module>
     <module>a02-tool-system</module>
     <module>a03-context-memory</module>
+    <module>a04-rag</module>
   </modules>
 
   <properties>
