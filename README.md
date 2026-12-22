@@ -70,6 +70,7 @@ mvn -q -DskipTests -pl a01-minimal-agent -am package exec:java \
 | `a12-coding-agent` | A12 综合实战：工作区沙箱、文件/搜索/补丁回滚、命令与 Git 工具、审批审计、RepoMap、Coding Agent、A8 评测 | ✅ |
 | `a13-frontier` | A13 前沿与评估基准：MCP/A2A/AG-UI 协议形状、多模态 content parts、Computer Use 护栏、基准卡片与 pass@k（离线演示，非完整协议实现） | ✅ |
 | `x01-mcp-server` | X1 MCP 服务端开发：MCP Java SDK 2.2.1、stdio 与 Streamable HTTP（嵌入式 Tomcat）、真实 SDK 客户端离线/本地回环测试 | ✅ |
+| `x02-jdk21-concurrency` | X2 JDK 21 虚拟线程与结构化并发：虚拟线程工具批次（只读并行/写串行/限流/超时保序）+ `StructuredTaskScope` 全有或全无/竞速；仅 JDK 21 profile 激活 | ✅ |
 
 ## A2 快速开始
 
@@ -195,6 +196,25 @@ x01-mcp-server/run-stdio.sh
 ```
 
 > X1 模块不依赖 `agent-core`：MCP SDK 2.2.1 使用 Jackson 3，会与 agent-core 携带的旧 `jackson-annotations` 冲突（详见 `x01-mcp-server/README.md`）。
+
+## X2 快速开始（JDK 21）
+
+X2 使用 JDK 21 虚拟线程与 preview 的 `StructuredTaskScope`，通过 jenv 解析 JDK 21（默认主线 17 不构建 X2；父 POM 的 `jdk21-preview` profile 仅在 JDK `[21,22)` 激活）：
+
+```bash
+cd demos
+
+# 用 jenv 管理的 JDK 21 作为 Maven JVM（不手写 JDK 安装路径）
+export JAVA_HOME="$(JENV_VERSION=21.0.12.1 jenv javahome)"
+java -version
+mvn -q -o -pl x02-jdk21-concurrency -am test
+mvn -q -o -DskipTests -pl x02-jdk21-concurrency -am package exec:exec
+
+# 或在 JDK 21 下跑根聚合（包含 X2；实测 175 个测试）
+mvn -q -o test
+```
+
+> X2 必须 JDK 21 + `--enable-preview`；`exec:java` 不适用于 preview，本模块用 `exec:exec` fork。JDK 17 下根 `mvn -q -o test` 仍为 166 个测试且不激活 X2（详见 `x02-jdk21-concurrency/README.md`）。
 
 ## 约定
 

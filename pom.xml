@@ -63,6 +63,19 @@
     </dependencies>
   </dependencyManagement>
 
+  <profiles>
+    <!-- X2 仅在 JDK 21 下参与根 reactor（JDK 21 preview API 与 17/25 的字节码/API 不通用） -->
+    <profile>
+      <id>jdk21-preview</id>
+      <activation>
+        <jdk>[21,22)</jdk>
+      </activation>
+      <modules>
+        <module>x02-jdk21-concurrency</module>
+      </modules>
+    </profile>
+  </profiles>
+
   <build>
     <plugins>
       <!-- 默认跳过 exec:java；只有篇目模块（如 a01）显式把 skip 设为 false 才会执行入口类 -->
@@ -72,6 +85,8 @@
         <configuration>
           <skip>true</skip>
           <mainClass>com.example.agent.Noop</mainClass>
+          <!-- exec:exec 会先校验 executable 再判断 skip；给聚合父模块一个无害占位 -->
+          <executable>${java.home}/bin/java</executable>
         </configuration>
       </plugin>
     </plugins>
