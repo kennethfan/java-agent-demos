@@ -55,7 +55,7 @@ mvn -q -DskipTests -pl a01-minimal-agent -am package exec:java \
 
 | 模块 | 对应篇目 | 状态 |
 |---|---|---|
-| `agent-core` | 公共核心：消息模型、OpenAI 兼容客户端、工具注册表、Agent 循环、注解工具、并行执行、MCP 适配、上下文与记忆、RAG 检索与引用、规划与反思、工作流与断点、多 Agent 编排、可观测性与评测、安全护栏、流式/重试/熔断/限流/缓存/路由/成本 | ✅ 已实现（A1–A11 用到的部分） |
+| `agent-core` | 公共核心：消息模型、OpenAI 兼容客户端、工具注册表、Agent 循环、注解工具、并行执行、MCP 适配、上下文与记忆、RAG 检索与引用、规划与反思、工作流与断点、多 Agent 编排、可观测性与评测、安全护栏、流式/重试/熔断/限流/缓存/路由/成本 | ✅ 已实现（A1–A12 用到的部分） |
 | `a01-minimal-agent` | A1 一个 Agent 的本质：模型 + 工具 + 循环 | ✅ |
 | `a02-tool-system` | A2 Function Calling 与工具系统：注解 Schema、校验、副作用分级、并行、MCP 初探 | ✅ |
 | `a03-context-memory` | A3 上下文工程与记忆：token 预算、滚动摘要、长期记忆检索、安全注入 | ✅ |
@@ -67,6 +67,7 @@ mvn -q -DskipTests -pl a01-minimal-agent -am package exec:java \
 | `a09-security` | A9 安全与护栏：最小权限、人工审批、脱敏、注入内容包装、白名单命令执行 | ✅ |
 | `a10-reliability` | A10 成本性能与稳定性：SSE 流式、超时/重试/熔断/降级、限流并发、缓存、模型路由、token 成本核算 | ✅ |
 | `a11-frameworks` | A11 框架选型与迁移：版本矩阵内核（离线）+ 六个独立框架实验室（首次联网） | ✅ |
+| `a12-coding-agent` | A12 综合实战：工作区沙箱、文件/搜索/补丁回滚、命令与 Git 工具、审批审计、RepoMap、Coding Agent、A8 评测 | ✅ |
 
 ## A2 快速开始
 
@@ -146,6 +147,20 @@ mvn -q -DskipTests -pl a11-frameworks -am package exec:java
 
 # 框架实验室（首次构建需联网；Embabel 需 JDK 21，详见 demos/a11-frameworks/README.md）
 cd a11-frameworks/labs/spring-ai-lab && mvn -q test
+```
+
+## A12 快速开始
+
+```bash
+cd demos
+
+# 离线测试（无需 Key；A12 13 个测试）
+mvn -q -o test
+
+# 真实模型运行（需 Key；默认拒绝审批，仅演示可显式自动批准）
+export LLM_API_KEY=sk-xxx
+export CODING_AGENT_AUTO_APPROVE=true
+mvn -q -DskipTests -pl a12-coding-agent -am package exec:java
 ```
 
 ## 约定
