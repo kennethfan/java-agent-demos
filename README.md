@@ -68,6 +68,7 @@ mvn -q -DskipTests -pl a01-minimal-agent -am package exec:java \
 | `a10-reliability` | A10 成本性能与稳定性：SSE 流式、超时/重试/熔断/降级、限流并发、缓存、模型路由、token 成本核算 | ✅ |
 | `a11-frameworks` | A11 框架选型与迁移：版本矩阵内核（离线）+ 六个独立框架实验室（首次联网） | ✅ |
 | `a12-coding-agent` | A12 综合实战：工作区沙箱、文件/搜索/补丁回滚、命令与 Git 工具、审批审计、RepoMap、Coding Agent、A8 评测 | ✅ |
+| `a13-frontier` | A13 前沿与评估基准：MCP/A2A/AG-UI 协议形状、多模态 content parts、Computer Use 护栏、基准卡片与 pass@k（离线演示，非完整协议实现） | ✅ |
 
 ## A2 快速开始
 
@@ -161,6 +162,18 @@ mvn -q -o test
 export LLM_API_KEY=sk-xxx
 export CODING_AGENT_AUTO_APPROVE=true
 mvn -q -DskipTests -pl a12-coding-agent -am package exec:java
+```
+
+## A13 快速开始
+
+```bash
+cd demos
+
+# 离线测试（无需 Key、不访问网络；A13 新增 11 个测试）
+mvn -q -o test
+
+# 离线演示：MCP/A2A/AG-UI 形状、多模态、Computer Use 护栏、基准与 pass@k
+mvn -q -o -DskipTests -pl a13-frontier -am package exec:java
 ```
 
 ## 约定
