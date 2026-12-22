@@ -55,7 +55,7 @@ mvn -q -DskipTests -pl a01-minimal-agent -am package exec:java \
 
 | 模块 | 对应篇目 | 状态 |
 |---|---|---|
-| `agent-core` | 公共核心：消息模型、OpenAI 兼容客户端、工具注册表、Agent 循环、注解工具、并行执行、MCP 适配、上下文与记忆、RAG 检索与引用、规划与反思、工作流与断点、多 Agent 编排 | ✅ 已实现（A1–A7 用到的部分） |
+| `agent-core` | 公共核心：消息模型、OpenAI 兼容客户端、工具注册表、Agent 循环、注解工具、并行执行、MCP 适配、上下文与记忆、RAG 检索与引用、规划与反思、工作流与断点、多 Agent 编排、可观测性与评测 | ✅ 已实现（A1–A8 用到的部分） |
 | `a01-minimal-agent` | A1 一个 Agent 的本质：模型 + 工具 + 循环 | ✅ |
 | `a02-tool-system` | A2 Function Calling 与工具系统：注解 Schema、校验、副作用分级、并行、MCP 初探 | ✅ |
 | `a03-context-memory` | A3 上下文工程与记忆：token 预算、滚动摘要、长期记忆检索、安全注入 | ✅ |
@@ -63,6 +63,7 @@ mvn -q -DskipTests -pl a01-minimal-agent -am package exec:java \
 | `a05-plan-reflect` | A5 规划与反思：预算、死循环检测、Plan-and-Execute、评审与修订 | ✅ |
 | `a06-workflow` | A6 工作流 vs 自主 Agent：显式图、确定性优先、人工审批暂停/恢复、文件断点 | ✅ |
 | `a07-multi-agent` | A7 多 Agent 系统：Supervisor、角色 Worker、消息协议、交接白名单、轨迹与成本 | ✅ |
+| `a08-evals-observability` | A8 评测与可观测性：规则/裁判评测、JUnit 5 动态用例、Span 指标与成本估算 | ✅ |
 
 ## A2 快速开始
 
@@ -108,6 +109,18 @@ mvn -q -DskipTests -pl a06-workflow -am package exec:java
 ```bash
 export LLM_API_KEY=sk-xxx
 mvn -q -DskipTests -pl a07-multi-agent -am package exec:java
+```
+
+## A8 快速开始
+
+```bash
+export LLM_API_KEY=sk-xxx
+# 可选：成本估算单价与通过率阈值
+export LLM_INPUT_USD_PER_MILLION=0.27
+export LLM_OUTPUT_USD_PER_MILLION=1.10
+export EVAL_MIN_PASS_RATE=0.67
+
+mvn -q -DskipTests -pl a08-evals-observability -am package exec:java
 ```
 
 ## 约定
