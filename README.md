@@ -1,0 +1,69 @@
+# Java Agent 开发实战 · 示例工程
+
+配套系列《Java Agent 开发实战》第 1 篇。本仓库是单仓多模块 Maven 工程，公共能力放 `agent-core`，每篇一个独立示例模块。
+
+GitHub 仓库：<https://github.com/kennethfan/java-agent-demos>
+
+## 环境
+
+- JDK 17（本地验证版本 17.0.7）
+- Maven 3.9+（本地验证版本 3.9.9）
+- 在线调用时才需要模型 API Key；测试不需要
+
+## 克隆与运行
+
+```bash
+git clone https://github.com/kennethfan/java-agent-demos.git
+cd java-agent-demos
+```
+
+## 模型接入
+
+默认接 DeepSeek（OpenAI 兼容的 Chat Completions 协议），全部通过环境变量配置，不落盘：
+
+| 变量 | 默认值 | 说明 |
+|---|---|---|
+| `LLM_API_KEY` | 无（必填） | 模型 API Key |
+| `LLM_BASE_URL` | `https://api.deepseek.com` | 兼容 `/chat/completions` 的地址 |
+| `LLM_MODEL` | `deepseek-chat` | 模型名 |
+
+切换其它厂商时只改 `LLM_BASE_URL` 和 `LLM_MODEL`，例如通义百炼的 OpenAI 兼容地址、OpenAI 官方地址、本地 Ollama 的 `/v1`。
+
+## 快速开始（A1）
+
+在仓库根目录执行：
+
+```bash
+# 离线跑全部单测（脚本化模型 + WireMock，不访问外网）
+mvn -q -o test
+
+# 真实调用（需要 key）
+export LLM_API_KEY=sk-xxx
+mvn -q -DskipTests -pl a01-minimal-agent -am package exec:java
+```
+
+也可以自定义问题：
+
+```bash
+mvn -q -DskipTests -pl a01-minimal-agent -am package exec:java \
+  -Dexec.args="现在是几点？另外帮我算一下 123 + 456。"
+```
+
+> 说明：`-pl a01-minimal-agent -am` 会连同 `agent-core` 一起构建；父 POM 默认跳过 `exec:java`，因此只有 `a01-minimal-agent` 会真正启动 `Main`。
+
+## 模块
+
+| 模块 | 对应篇目 | 状态 |
+|---|---|---|
+| `agent-core` | 公共核心：消息模型、OpenAI 兼容客户端、工具注册表、Agent 循环 | ✅ 已实现（A1 用到的部分） |
+| `a01-minimal-agent` | A1 一个 Agent 的本质：模型 + 工具 + 循环 | ✅ |
+
+## 约定
+
+- 不提交任何真实 Key，示例只读环境变量
+- 单测默认离线可跑；真实网络冒烟单独执行
+- 每篇的代码改动尽量小步、可运行，文章与代码路径一一对应
+
+## License
+
+[MIT](./LICENSE)
