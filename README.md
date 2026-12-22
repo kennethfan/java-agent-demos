@@ -69,6 +69,7 @@ mvn -q -DskipTests -pl a01-minimal-agent -am package exec:java \
 | `a11-frameworks` | A11 框架选型与迁移：版本矩阵内核（离线）+ 六个独立框架实验室（首次联网） | ✅ |
 | `a12-coding-agent` | A12 综合实战：工作区沙箱、文件/搜索/补丁回滚、命令与 Git 工具、审批审计、RepoMap、Coding Agent、A8 评测 | ✅ |
 | `a13-frontier` | A13 前沿与评估基准：MCP/A2A/AG-UI 协议形状、多模态 content parts、Computer Use 护栏、基准卡片与 pass@k（离线演示，非完整协议实现） | ✅ |
+| `x01-mcp-server` | X1 MCP 服务端开发：MCP Java SDK 2.2.1、stdio 与 Streamable HTTP（嵌入式 Tomcat）、真实 SDK 客户端离线/本地回环测试 | ✅ |
 
 ## A2 快速开始
 
@@ -175,6 +176,25 @@ mvn -q -o test
 # 离线演示：MCP/A2A/AG-UI 形状、多模态、Computer Use 护栏、基准与 pass@k
 mvn -q -o -DskipTests -pl a13-frontier -am package exec:java
 ```
+
+## X1 快速开始
+
+首次构建 X1 需联网下载 MCP Java SDK 2.2.1 与嵌入式 Tomcat 11（本机已缓存后可 `-o`）：
+
+```bash
+cd demos
+
+# 离线测试（无需 Key；X1 6 个测试，含真实 MCP SDK 客户端走 stdio 子进程与本地 Streamable HTTP）
+mvn -q -o test
+
+# Streamable HTTP 模式（默认 127.0.0.1:8080/mcp）
+mvn -q -o -DskipTests -pl x01-mcp-server -am package exec:java
+
+# stdio 模式（给 MCP 客户端配置 command；见 x01-mcp-server/README.md）
+x01-mcp-server/run-stdio.sh
+```
+
+> X1 模块不依赖 `agent-core`：MCP SDK 2.2.1 使用 Jackson 3，会与 agent-core 携带的旧 `jackson-annotations` 冲突（详见 `x01-mcp-server/README.md`）。
 
 ## 约定
 

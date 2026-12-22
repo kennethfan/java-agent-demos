@@ -25,6 +25,7 @@
     <module>a11-frameworks</module>
     <module>a12-coding-agent</module>
     <module>a13-frontier</module>
+    <module>x01-mcp-server</module>
   </modules>
 
   <properties>
