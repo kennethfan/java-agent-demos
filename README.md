@@ -55,12 +55,13 @@ mvn -q -DskipTests -pl a01-minimal-agent -am package exec:java \
 
 | 模块 | 对应篇目 | 状态 |
 |---|---|---|
-| `agent-core` | 公共核心：消息模型、OpenAI 兼容客户端、工具注册表、Agent 循环、注解工具、并行执行、MCP 适配、上下文与记忆、RAG 检索与引用、规划与反思 | ✅ 已实现（A1–A5 用到的部分） |
+| `agent-core` | 公共核心：消息模型、OpenAI 兼容客户端、工具注册表、Agent 循环、注解工具、并行执行、MCP 适配、上下文与记忆、RAG 检索与引用、规划与反思、工作流与断点 | ✅ 已实现（A1–A6 用到的部分） |
 | `a01-minimal-agent` | A1 一个 Agent 的本质：模型 + 工具 + 循环 | ✅ |
 | `a02-tool-system` | A2 Function Calling 与工具系统：注解 Schema、校验、副作用分级、并行、MCP 初探 | ✅ |
 | `a03-context-memory` | A3 上下文工程与记忆：token 预算、滚动摘要、长期记忆检索、安全注入 | ✅ |
 | `a04-rag` | A4 RAG 实战：切分、Embedding、召回、重排、带引用回答 | ✅ |
 | `a05-plan-reflect` | A5 规划与反思：预算、死循环检测、Plan-and-Execute、评审与修订 | ✅ |
+| `a06-workflow` | A6 工作流 vs 自主 Agent：显式图、确定性优先、人工审批暂停/恢复、文件断点 | ✅ |
 
 ## A2 快速开始
 
@@ -88,6 +89,17 @@ mvn -q -DskipTests -pl a04-rag -am package exec:java
 ```bash
 export LLM_API_KEY=sk-xxx
 mvn -q -DskipTests -pl a05-plan-reflect -am package exec:java
+```
+
+## A6 快速开始
+
+```bash
+# 不需要 Key：可运行确定性路径
+mvn -q -DskipTests -pl a06-workflow -am package exec:java
+
+# 配置 Key 后额外运行 AI 摘要 + 人工审批暂停/恢复
+export LLM_API_KEY=sk-xxx
+mvn -q -DskipTests -pl a06-workflow -am package exec:java
 ```
 
 ## 约定

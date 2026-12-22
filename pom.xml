@@ -17,6 +17,7 @@
     <module>a03-context-memory</module>
     <module>a04-rag</module>
     <module>a05-plan-reflect</module>
+    <module>a06-workflow</module>
   </modules>
 
   <properties>
